@@ -18,12 +18,12 @@
           <path fill="currentColor" d="M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59L7.11 5.7A.996.996 0 1 0 5.7 7.11L10.59 12L5.7 16.89a.996.996 0 1 0 1.41 1.41L12 13.41l4.89 4.89a.996.996 0 1 0 1.41-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4z"/>
         </svg>
       </div>
-      <div class="flex justify-center items-center">
+      <div class="flex justify-center items-center relative">
         <nuxt-link to="/" class="logo font-semibold">
           <div class="inline-block text-slate-600 top-0 text-2xl dark:text-slate-300">A</div>
           <div class="inline-block text-slate-400 text-md dark:text-slate-400">A</div>
         </nuxt-link>
-        <div class="loading-icon hidden">
+        <div class="loading-icon is-hidden absolute inset-0 flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24"><path fill="currentColor" d="M10.72,19.9a8,8,0,0,1-6.5-9.79A7.77,7.77,0,0,1,10.4,4.16a8,8,0,0,1,9.49,6.52A1.54,1.54,0,0,0,21.38,12h.13a1.37,1.37,0,0,0,1.38-1.54,11,11,0,1,0-12.7,12.39A1.54,1.54,0,0,0,12,21.34h0A1.47,1.47,0,0,0,10.72,19.9Z"><animateTransform attributeName="transform" dur="0.75s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/></path></svg>
         </div>
       </div>
@@ -123,13 +123,25 @@
   @apply left-0
 } 
 
-/* .logo {
-  @apply absolute transition-all duration-300 ease-in-out
+.logo {
+  @apply transition-opacity duration-300 ease-in-out;
+  opacity: 1;
 }
 
-.loading {
-  @apply absolute transition-all duration-300 ease-in-out
-} */
+.logo.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-icon {
+  @apply transition-opacity duration-300 ease-in-out text-slate-600 dark:text-slate-300;
+  opacity: 1;
+}
+
+.loading-icon.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
 
 </style>
 
@@ -186,26 +198,30 @@ const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
 }
 
+const router = useRouter()
 
-// const router = useRouter()
-// // const loading = ref(false)
-
-// router.beforeEach(() => {
-//   const logo = document.querySelector('.logo')
-//   const loading = document.querySelector('.loading-icon')
+router.beforeEach(() => {
+  const logo = document.querySelector('.logo')
+  const loading = document.querySelector('.loading-icon')
   
-//   logo.classList.add('hidden')
-//   loading.classList.remove('hidden')
-// })
+  if (logo && loading) {
+    logo.classList.add('is-hidden')
+    loading.classList.remove('is-hidden')
+  }
+})
 
-// router.afterEach(() => {
-//   const logo = document.querySelector('.logo')
-//   const loading = document.querySelector('.loading-icon')
+router.afterEach(() => {
+  const logo = document.querySelector('.logo')
+  const loading = document.querySelector('.loading-icon')
   
-//   setTimeout(() => {
-//     logo.classList.remove('hidden')
-//     loading.classList.add('hidden')
-//   }, 1000);
-
-// })
+  if (logo && loading) {
+    // Wait for Vue to finish rendering the new page
+    nextTick(() => {
+      setTimeout(() => {
+        logo.classList.remove('is-hidden')
+        loading.classList.add('is-hidden')
+      }, 2000)
+    })
+  }
+})
 </script>
