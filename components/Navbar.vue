@@ -80,7 +80,7 @@
 }
 
 .nav-menu a.router-link-exact-active {
-  @apply font-bold text-slate-950 dark:text-slate-50
+  @apply text-slate-950 dark:text-slate-50
 }
 
 .nav-menu a.router-link-exact-active::after {
