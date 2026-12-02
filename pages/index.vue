@@ -2,7 +2,7 @@
     <NuxtLayout>
         <div class="prose dark:prose-invert max-w-none mb-8">
                 <h1>Welcome!</h1>
-                <p>I am <a href="https://github.com/ali4zimi" target="_blank">Ali Azimi</a>, and I am a software engineer with a masters degree from the <a href="https://tum.de" target="_blank">Technical University of Munich</a>.</p>
+                <p>I am <a href="https://github.com/ali4zimi" target="_blank">Ali Azimi</a>, and I am a software engineer. I build scalabe systems and applications.</p>
                 <p>I am committed to staying up-to-date with the latest web development trends and technologies to provide innovative solutions to complex challenges.</p>
             </div>
 
